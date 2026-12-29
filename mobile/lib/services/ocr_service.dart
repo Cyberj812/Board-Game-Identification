@@ -1,35 +1,93 @@
 import 'dart:io';
+import 'dart:ui';
+
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image/image.dart' as img;
 
+import 'title_extractor.dart';
+
+class OcrScanResult {
+  final String fullText;
+  final List<OcrLine> lines;
+  final List<TitleCandidate> titleCandidates;
+
+  OcrScanResult({
+    required this.fullText,
+    required this.lines,
+    required this.titleCandidates,
+  });
+
+  String get bestTitle =>
+      titleCandidates.isNotEmpty ? titleCandidates.first.text : fullText;
+}
+
 class OcrService {
-  final TextRecognizer _recognizer = TextRecognizer(script: TextRecognitionScript.latin);
+  TextRecognizer? _recognizer;
+  bool _closed = false;
 
-  Future<String> extractText(File imageFile) async {
+  TextRecognizer get _engine {
+    _recognizer ??= TextRecognizer(script: TextRecognitionScript.latin);
+    return _recognizer!;
+  }
+
+  Future<OcrScanResult> extract(File imageFile) async {
     final inputImage = InputImage.fromFile(imageFile);
-    final recognizedText = await _recognizer.processImage(inputImage);
+    final recognizedText = await _engine.processImage(inputImage);
 
+    Size? imageSize;
+    try {
+      final bytes = await imageFile.readAsBytes();
+      final decoded = img.decodeImage(bytes);
+      if (decoded != null) {
+        imageSize = Size(decoded.width.toDouble(), decoded.height.toDouble());
+      }
+    } catch (_) {}
+
+    final lines = <OcrLine>[];
     final buffer = StringBuffer();
     for (final block in recognizedText.blocks) {
       for (final line in block.lines) {
         buffer.writeln(line.text);
+        final box = line.boundingBox;
+        final area = box.width * box.height;
+        final relTop = imageSize == null || imageSize.height == 0
+            ? 0.3
+            : (box.top / imageSize.height).clamp(0.0, 1.0);
+        final relHeight = imageSize == null || imageSize.height == 0
+            ? 0.05
+            : (box.height / imageSize.height).clamp(0.0, 1.0);
+        lines.add(OcrLine(
+          text: line.text,
+          area: area.toDouble(),
+          relativeTop: relTop.toDouble(),
+          relativeHeight: relHeight.toDouble(),
+        ));
       }
     }
-    return buffer.toString().trim();
+
+    final extracted = TitleExtractor.extract(lines);
+    return OcrScanResult(
+      fullText: buffer.toString().trim(),
+      lines: lines,
+      titleCandidates: extracted,
+    );
   }
 
-  /// Extract a representative dominant color (average of sampled pixels) for box art color matching.
-  /// Returns 0xAARRGGBB int suitable for Color(value).
+  Future<String> extractText(File imageFile) async {
+    final result = await extract(imageFile);
+    return result.fullText;
+  }
+
+  /// Average sampled color as 0xAARRGGBB.
   Future<int> extractDominantColorInt(File imageFile) async {
     try {
       final bytes = await imageFile.readAsBytes();
       final decoded = img.decodeImage(bytes);
       if (decoded == null) return 0xFF888888;
 
-      // Resize small for speed + average sample
       final small = img.copyResize(decoded, width: 64);
       int r = 0, g = 0, b = 0, count = 0;
-      const step = 4; // sample stride
+      const step = 4;
 
       for (int y = 0; y < small.height; y += step) {
         for (int x = 0; x < small.width; x += step) {
@@ -51,6 +109,8 @@ class OcrService {
   }
 
   void dispose() {
-    _recognizer.close();
+    if (_closed) return;
+    _closed = true;
+    _recognizer?.close();
   }
 }

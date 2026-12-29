@@ -1,21 +1,31 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:board_game_snap/main.dart';
+import 'package:board_game_snap/state/app_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:board_game_snap/main.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('App smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const BoardGameSnapApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Basic smoke: app builds and shows a tab bar label or title text
-    expect(find.text('My Collection'), findsOneWidget);
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
+  testWidgets('app boots to Scan with accessible primary actions', (tester) async {
+    final controller = AppController();
+    await tester.runAsync(() => controller.init(refreshNetwork: false));
+    await tester.pumpWidget(BoardGameSnapApp(controller: controller));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Scan a game box'), findsOneWidget);
+    expect(find.text('Library'), findsOneWidget);
+    expect(find.text('Discover'), findsOneWidget);
+    expect(find.text('Game Night'), findsOneWidget);
+
+    final scanButton = tester.getSize(find.widgetWithText(FilledButton, 'Scan a game box'));
+    expect(scanButton.height, greaterThanOrEqualTo(48));
   });
 }

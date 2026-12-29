@@ -106,16 +106,16 @@ Future improvements (easy to add):
 
 ## Future Ideas
 
-- [ ] Persist history of scanned games (SQLite)
+- [x] Persist history of scanned games
 - [ ] "Similar games" recommendations
 - [ ] Price / availability checking
-- [ ] Collection sync (BGG username import)
-- [ ] Offline mode with cached popular games
+- [x] Collection sync (BGG username import)
+- [x] Offline mode with cached popular games
 - [ ] Mobile-friendly PWA or native wrapper
 - [ ] Better strategy content per game (community tips)
-- [ ] Customized list making (create and manage personal game lists)
+- [x] Customized list making (create and manage personal game lists)
 - [ ] Snap photo of your collection and auto-build list from photo contents (multi-game detection)
-- [ ] Manual entries (add games manually without photo)
+- [x] Manual entries (add games manually without photo)
 - [ ] Illegal move tracker (take photo of game in progress to detect/flag illegal moves)
 - [ ] Digital availability section (show if a game can be played digitally and on which platforms, e.g. Board Game Arena, Tabletop Simulator, Steam, etc.)
 - [ ] In-app bug submission / feedback tab or "Contact Us" section for reporting issues and suggesting improvements
@@ -129,9 +129,9 @@ Future improvements (easy to add):
 - [ ] "What Should We Play?" Group Voting — create a shortlist from the existing picker; friends vote/rank directly on their phones; support ranked-choice, approval voting, or live results
 
 #### During the Game
-- [ ] Group Turn Tracker + Timer — visual player order (drag to reorder), per-player timers, total game time, phase timers (e.g. "Planning phase"), "next player" button
-- [ ] Shared / Multi-Device Score Tracker — one person hosts the session; others join via link or QR code and update scores in real time from their own phones
-- [ ] Quick House Rules & Variant Notes — per-game persistent notepad that travels with the game. "Common mistakes we always make", house rules, variant notes — easy to pull up mid-session
+- [x] Group Turn Tracker + Timer — visual player order (drag to reorder), per-player timers, total game time, "next player" button
+- [x] Score Tracker — multi-player scores with quick +/-, round history, and new-game reset
+- [x] Quick House Rules & Variant Notes — per-game persistent notepad that travels with the game
 - [ ] Component & Setup Helper — player-count-aware setup checklists, live component tracker during play ("who has the green cubes right now?")
 
 #### After the Game & Memories
