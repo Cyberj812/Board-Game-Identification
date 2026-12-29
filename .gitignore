@@ -9,8 +9,9 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# Keep Python lib ignores from hiding Flutter's mobile/lib sources.
+# lib/
+# lib64/
 parts/
 sdist/
 var/

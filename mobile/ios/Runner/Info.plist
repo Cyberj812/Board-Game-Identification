@@ -52,7 +52,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>This app uses the camera to scan board game boxes for identification.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app needs access to your photo library to save and view session photos.</string>
+	<string>This app needs photo library access to scan a board game box from an existing photo.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>This app needs permission to save photos from game sessions.</string>
 	<key>NSLocalNetworkUsageDescription</key>

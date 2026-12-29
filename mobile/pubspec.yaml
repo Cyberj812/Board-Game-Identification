@@ -1,7 +1,7 @@
 name: board_game_snap
 description: Identify board games from box photos. Get rules, strategy, videos, expansions, and BGG stats.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -31,22 +31,11 @@ dependencies:
   # State (simple start)
   provider: ^6.1.2
 
-  # New for features
-  confetti: ^0.7.0
-  audioplayers: ^6.1.0
-
   # Typography
   google_fonts: ^6.2.1
 
-  # Rulebook library
-  path_provider: ^2.1.4
-  pdfx: ^2.1.0
-  open_filex: ^4.4.0
-  qr_flutter: ^4.1.0  # for generating shareable QR codes for friend collection merge
-  network_info_plus: ^4.1.0  # to get local IP when hosting score sessions
-  image: ^4.1.7  # for dominant color extraction from box photos (visual search / color matching)
-  # Note: You can choose to open rulebooks with Google PDF Viewer (or any installed viewer)
-  # via the "Open externally" button. pdfx provides optional in-app viewing.
+  qr_flutter: ^4.1.0  # shareable QR codes for friend collection merge
+  image: ^4.1.7  # dominant color extraction from box photos
 
 dev_dependencies:
   flutter_test:
@@ -58,9 +47,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/sounds/
-    # Add game icons later if needed:
-    # - assets/images/
+    - assets/app_icon_master.png
 
 # App icon configuration
 # To regenerate icons: dart run flutter_launcher_icons
